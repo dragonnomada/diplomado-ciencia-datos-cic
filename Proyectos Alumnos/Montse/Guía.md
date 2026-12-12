@@ -121,15 +121,23 @@ $$
 $$
 
 $$
-\frac{\partial}{\partial_{\varepsilon}} L = - \sum_{i=1}^n \frac{y}{y - \varepsilon} + \frac{1−y}{1 - y + \varepsilon}
+\frac{\partial}{\partial_{\varepsilon}} L = - \sum_{i=1}^n \frac{y}{y - \varepsilon} - \frac{1−y}{1 - y + \varepsilon}
 $$
 
 $$
-\frac{\partial}{\partial_{\varepsilon}} L = - \sum_{i=1}^n \frac{y}{h} + \frac{1−y}{1 - h}
+\frac{\partial}{\partial_{\varepsilon}} L = - \sum_{i=1}^n \frac{y}{h} - \frac{1−y}{1 - h}
 $$
 
 $$
-\frac{\partial}{\partial_{\varepsilon}} L = - \sum_{i=1}^n \frac{y \, (1−h) + (1 - y) \, h}{h \, (1 - h)}
+\frac{\partial}{\partial_{\varepsilon}} L = - \sum_{i=1}^n \frac{y \, (1−h) - (1 - y) \, h}{h \, (1 - h)}
+$$
+
+$$
+\frac{\partial}{\partial_{\varepsilon}} L = - \sum_{i=1}^n \frac{y − yh - h + yh}{h \, (1 - h)}
+$$
+
+$$
+\frac{\partial}{\partial_{\varepsilon}} L = - \sum_{i=1}^n \frac{y - h}{h \, (1 - h)}
 $$
 
 $$
@@ -167,35 +175,29 @@ $$
 Y además:
 
 $$
-\nabla_{\beta} L = - \sum_{i=1}^n \frac{y \, (1−h) + (1 - y) \, h}{h \, (1 - h)} \phi(z) \, (1 - \phi(z)) \, x
+\nabla_{\beta} L = - \sum_{i=1}^n \frac{y - h} \phi(z) \, (1 - \phi(z)) \, x
 $$
 
 Pero, $h = y - \varepsilon$, entonces $\varepsilon = y - h = y - \phi(z)$, por lo que $h = \phi(z)$
 
 $$
-\nabla_{\beta} L = - \sum_{i=1}^n \frac{y \, (1−\phi(z)) + (1 - y) \, \phi(z)}{\phi(z) \, (1 - \phi(z))} \phi(z) \, (1 - \phi(z)) \, x
+\nabla_{\beta} L = - \sum_{i=1}^n \frac{\varepsilon}{\phi(z) \, (1 - \phi(z))} \phi(z) \, (1 - \phi(z)) \, x
 $$
 
 $$
-\nabla_{\beta} L = - \sum_{i=1}^n [y \, (1−\phi(z)) + (1 - y) \, \phi(z)] \, x
-$$
-
-Pero, por sustición *Anexo B
-
-$$
-\nabla_{\beta} L = -\varepsilon \, x
+\nabla_{\beta} L = - \sum_{i=1}^n \varepsilon^{(i)} \, x = -\varepsilon \cdot x
 $$
 
 Entonces, para optimizar las $\beta$ en la regresión logística tenemos:
 
 $$
-\beta^* = \beta + \varepsilon x
+\beta^* = \beta + \varepsilon \cdot x
 $$
 
 Sin embargo, para que computacionalmente sea estable, usamos un tamaño de paso fijo $\eta$
 
 $$
-\beta^* = \beta + \eta \varepsilon x
+\beta^* = \beta + \eta \, \varepsilon \cdot x
 $$
 
 Algoritmo:
